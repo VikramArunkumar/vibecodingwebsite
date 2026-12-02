@@ -1,0 +1,437 @@
+:root {
+  color-scheme: light;
+  --ink: #17221f;
+  --muted: #66716d;
+  --paper: #f4f1eb;
+  --surface: #fffdf8;
+  --line: #d9d8d0;
+  --accent: #e96d4d;
+  --accent-dark: #b94d34;
+  --max-width: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--surface);
+  z-index: 2;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(calc(100% - 3rem), var(--max-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+
+.site-logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+  letter-spacing: -0.08em;
+}
+
+.site-logo span,
+.accent {
+  color: var(--accent);
+}
+
+nav,
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a,
+.social-links a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+nav a:hover,
+.social-links a:hover,
+.project-card a:hover {
+  color: var(--accent-dark);
+}
+
+.hero {
+  display: grid;
+  min-height: 70vh;
+  align-content: center;
+  padding-block: 6rem;
+  max-width: 52rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 800;
+}
+
+.hero-lede {
+  max-width: 34rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+}
+
+.hero-intro {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  color: var(--muted);
+}
+
+.button {
+  width: fit-content;
+  padding: 0.8rem 1.1rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+}
+
+.section {
+  padding-block: 6rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.section-heading .eyebrow {
+  margin: 0;
+}
+
+h2 {
+  max-width: 34rem;
+  margin-bottom: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  min-height: 22rem;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.project-number,
+.project-tags {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.project-number {
+  margin-bottom: 3rem;
+}
+
+.project-card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.7rem;
+}
+
+.project-card p:not(.project-number):not(.project-tags) {
+  color: var(--muted);
+}
+
+.project-tags {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.project-card a {
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+  gap: 2rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-item h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.6rem;
+}
+
+.experience-date,
+.experience-location,
+.experience-company,
+.credential-date,
+.credential-item p {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.experience-location,
+.experience-company {
+  margin: 0;
+}
+
+.experience-company {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.experience-item ul {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+}
+
+.credentials-grid h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.credential-item {
+  margin-bottom: 1.5rem;
+}
+
+.credential-item h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.skills-heading {
+  margin-top: 3rem;
+}
+
+.credentials-grid p {
+  color: var(--muted);
+}
+
+.contact-phone {
+  margin-top: -1rem;
+  color: var(--muted);
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.75fr) 1fr;
+  gap: 2rem;
+}
+
+.about-section .section-heading {
+  display: block;
+  margin-bottom: 0;
+}
+
+.about-section h2 {
+  max-width: 100%;
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.about-copy {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.contact-section {
+  padding-block: 8rem;
+  text-align: center;
+}
+
+.contact-section h2 {
+  margin-inline: auto;
+}
+
+.contact-section > p:not(.eyebrow) {
+  max-width: 30rem;
+  margin-inline: auto;
+  color: var(--muted);
+}
+
+.contact-email {
+  display: inline-block;
+  margin-block: 1.5rem 2rem;
+  color: var(--accent-dark);
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  letter-spacing: -0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.social-links {
+  justify-content: center;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .site-header,
+  main,
+  .site-footer {
+    width: min(calc(100% - 2rem), var(--max-width));
+  }
+
+  .site-header {
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 0.75rem;
+  }
+
+  .hero {
+    min-height: 60vh;
+    padding-block: 4rem;
+  }
+
+  .section-heading,
+  .about-section {
+    display: block;
+  }
+
+  .section-heading .eyebrow,
+  .about-section .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 18rem;
+  }
+
+  .about-copy {
+    margin-top: 2rem;
+  }
+
+  .experience-item,
+  .credentials-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .experience-item h3 {
+    margin-top: 0.5rem;
+  }
+
+  .site-footer {
+    display: block;
+  }
+
+  .site-footer p + p {
+    margin-top: 0.4rem;
+  }
+}
